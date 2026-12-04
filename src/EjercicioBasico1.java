@@ -9,15 +9,16 @@ public class EjercicioBasico1{
 
 
     public EjercicioBasico1(){
+        txtApagado.setBackground(Color.gray);
+        txtApagado.setOpaque(true);
 
         btnCambiar.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                if(txtApagado.getText().equals("Apagado")){
-                    cambiarTexto("Encendido");
-                }
-                if(txtApagado.getText().equals("Encendido")) {
-                    cambiarTexto("Apagado");
+                if(txtApagado.getText().equals("APAGADO")){
+                    cambiarTexto("ENCENDIDO" ,Color.YELLOW);
+                }else if(txtApagado.getText().equals("ENCENDIDO")) {
+                    cambiarTexto("APAGADO", Color.GRAY);
                 }
 
             }
@@ -34,6 +35,7 @@ public class EjercicioBasico1{
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
         frame.setSize(350,350);
+
 
 
         frame.setVisible(true);
@@ -53,9 +55,10 @@ public class EjercicioBasico1{
 
     }
 
-    public  void cambiarTexto(String texto){
-        txtApagado.setText(texto);
-        txtApagado.setBackground(Color.YELLOW);
+    public  void cambiarTexto(String texto, Color c){
+        txtApagado.setText(texto.toUpperCase());
+        txtApagado.setBackground(c);
+        txtApagado.setOpaque(true);
 
     }
 

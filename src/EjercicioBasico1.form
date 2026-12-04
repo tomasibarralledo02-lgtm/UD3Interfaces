@@ -16,7 +16,7 @@
           <background color="-8355712"/>
           <horizontalAlignment value="0"/>
           <horizontalTextPosition value="0"/>
-          <text value="Apagado"/>
+          <text value="APAGADO"/>
         </properties>
       </component>
       <component id="31f30" class="javax.swing.JButton" binding="btnCambiar">
