@@ -1,0 +1,63 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class EjercicioBasico1{
+    public JButton btnCambiar;
+    public JLabel txtApagado;
+    public JPanel jpanel;
+
+
+    public EjercicioBasico1(){
+
+        btnCambiar.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if(txtApagado.getText().equals("Apagado")){
+                    cambiarTexto("Encendido");
+                }
+                if(txtApagado.getText().equals("Encendido")) {
+                    cambiarTexto("Apagado");
+                }
+
+            }
+        });
+
+    }
+
+
+    public static void crearVentana (){
+        JFrame frame = new JFrame("Cambiar texto");
+        EjercicioBasico1 app = new EjercicioBasico1();
+        frame.setContentPane(app.jpanel);
+        frame.setLayout(new FlowLayout());
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLocationRelativeTo(null);
+        frame.setSize(350,350);
+
+
+        frame.setVisible(true);
+
+
+    }
+
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                crearVentana();
+            }
+        });
+
+
+    }
+
+    public  void cambiarTexto(String texto){
+        txtApagado.setText(texto);
+        txtApagado.setBackground(Color.YELLOW);
+
+    }
+
+
+}
